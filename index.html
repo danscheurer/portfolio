@@ -3,10 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Scheurer</title>
-        <link rel="stylesheet" href="style.css">
+    <title>Daniel Scheurer | Portfolio</title>
+
+    <!-- Favicon con iniciales DS y fondo de alto contraste -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090f'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%236366f1' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial, sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EDS%3C/text%3E%3C/svg%3E">
+
+    <!-- Tipografías: Syne, Space Grotesk, Montserrat y Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Daniel Scheurer</h1>
+
+    <!-- Fondo ambiental con orbes animados -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navegación Minimalista Flotante (100% CSS Responsive) -->
+    <header class="navbar">
+        <div class="nav-top">
+            <a href="#inicio" class="brand">
+                <span class="brand-name">Daniel Scheurer<span>.</span></span>
+                <span class="brand-subtitle">desarrollador autodidacta</span>
+            </a>
+
+            <!-- Checkbox invisible que controla el menú en móvil -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger" aria-label="Abrir o cerrar menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#sobre-mi">Perfil</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECCIÓN HERO -->
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="pulse-dot"></span> Disponible para nuevos desafíos
+                </div>
+                <h1>
+                    DISEÑO &amp;<br>
+                    <span class="gradient-text">DESARROLLO</span><br>
+                    DIGITAL.
+                </h1>
+                <p class="hero-subtitle">
+                    Transformo ideas complejas en experiencias visuales memorables. Especializado en interfaces de alto impacto, arquitectura limpia y estética de vanguardia.
+                </p>
+                <div class="hero-actions">
+                    <a href="#proyectos" class="btn-primary">Explorar Trabajo</a>
+                    <!-- Reemplaza 5491100000000 por tu código de país + número sin + -->
+                    <a href="https://wa.me/549112304306557?text=Hola!%20Vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                        <svg class="wa-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        <span>Hablemos por WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARQUESINA INFINITA (CSS PURO) -->
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span>DIRECCIÓN DE ARTE</span> • <span>UI/UX DESIGN</span> • <span>DESARROLLO WEB</span> • <span>IDENTIDAD VISUAL</span> • <span>EXPERIENCIAS DIGITALES</span> •
+                <span>DIRECCIÓN DE ARTE</span> • <span>UI/UX DESIGN</span> • <span>DESARROLLO WEB</span> • <span>IDENTIDAD VISUAL</span> • <span>EXPERIENCIAS DIGITALES</span> •
+            </div>
+        </div>
+
+        <!-- SECCIÓN 1: PROYECTOS (BENTO GRID CON BORDES ANIMADOS) -->
+        <section id="proyectos" class="projects">
+            <div class="section-header">
+                <span class="section-tag">01 / SELECCIÓN</span>
+                <h2 class="section-title-alt">Proyectos Destacados</h2>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Proyecto 1 -->
+                <article class="card card-large">
+                    <div class="card-border-glow"></div>
+                    <div class="card-content">
+                        <div class="card-visual visual-1">
+                            <span class="year">2026</span>
+                        </div>
+                        <div class="card-info">
+                            <div class="tags">
+                                <span>Branding</span>
+                                <span>Web Design</span>
+                            </div>
+                            <h3>Aether Studio</h3>
+                            <p>Rediseño integral de plataforma creativa con enfoque en tipografía cinética y arquitectura minimalista.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Proyecto 2 -->
+                <article class="card">
+                    <div class="card-border-glow"></div>
+                    <div class="card-content">
+                        <div class="card-visual visual-2">
+                            <span class="year">2025</span>
+                        </div>
+                        <div class="card-info">
+                            <div class="tags">
+                                <span>UI/UX</span>
+                            </div>
+                            <h3>Nova FinTech</h3>
+                            <p>Interfaz intuitiva para gestión de activos digitales con visualización de datos en tiempo real.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Proyecto 3 -->
+                <article class="card">
+                    <div class="card-border-glow"></div>
+                    <div class="card-content">
+                        <div class="card-visual visual-3">
+                            <span class="year">2025</span>
+                        </div>
+                        <div class="card-info">
+                            <div class="tags">
+                                <span>Arquitectura</span>
+                            </div>
+                            <h3>Krono Espacio</h3>
+                            <p>Portafolio interactivo para estudio de arquitectura brutalista.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: MÁS ALLÁ DEL CÓDIGO (NUEVO DISEÑO EDITORIAL) -->
+        <section id="sobre-mi" class="about">
+            <div class="section-header">
+                <span class="section-tag">02 / ENFOQUE</span>
+                <h2 class="section-title-alt">Más allá del código</h2>
+            </div>
+
+            <div class="about-editorial">
+                <div class="pillars-column">
+                    <div class="pillar-item">
+                        <span class="pillar-num">01</span>
+                        <div class="pillar-body">
+                            <h3>Claridad visual sin ruido</h3>
+                            <p>Cada elemento tiene un lugar y un motivo. Elimino lo superfluo para que el mensaje y el trabajo destaquen desde el primer vistazo.</p>
+                        </div>
+                    </div>
+
+                    <div class="pillar-item">
+                        <span class="pillar-num">02</span>
+                        <div class="pillar-body">
+                            <h3>Aprendizaje constante y criterio</h3>
+                            <p>Como desarrollador autodidacta, combino experimentación, práctica diaria y observación crítica para resolver problemas reales con soluciones limpias.</p>
+                        </div>
+                    </div>
+
+                    <div class="pillar-item">
+                        <span class="pillar-num">03</span>
+                        <div class="pillar-body">
+                            <h3>Movimiento y respuesta fluida</h3>
+                            <p>Transiciones suaves, jerarquía clara y adaptación total a cualquier pantalla para que navegar se sienta ágil y natural.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="manifesto-panel">
+                    <p class="manifesto-quote">
+                        “Una buena interfaz no compite con el contenido; lo ordena, le da carácter y facilita la decisión.”
+                    </p>
+
+                    <div class="manifesto-rows">
+                        <div class="manifesto-row">
+                            <span class="row-label">Base técnica</span>
+                            <span class="row-value">HTML5 &amp; CSS3 puro</span>
+                        </div>
+                        <div class="manifesto-row">
+                            <span class="row-label">Adaptabilidad</span>
+                            <span class="row-value">Móvil, tablet y escritorio</span>
+                        </div>
+                        <div class="manifesto-row">
+                            <span class="row-label">Contacto directo</span>
+                            <span class="row-value">WhatsApp sin formularios</span>
+                        </div>
+                        <div class="manifesto-row">
+                            <span class="row-label">Enfoque</span>
+                            <span class="row-value">UI / UX · Identidad · Web</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO (ÚNICAMENTE WHATSAPP) -->
+        <section id="contacto" class="contact">
+            <div class="contact-box">
+                <span class="section-tag">03 / INICIAR CONVERSACIÓN</span>
+                <h2>¿Tienes un proyecto en mente?</h2>
+                <p>Olvídate de los formularios largos. Escríbeme directamente y hablemos sobre cómo llevar tu idea al siguiente nivel.</p>
+
+                <!-- Reemplaza 5491100000000 por tu código de país + número sin + -->
+                <a href="https://wa.me/5492304306557?text=Hola!%20Me%20gustar%C3%ADa%20consultar%20por%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-mega">
+                    <span class="btn-glow"></span>
+                    <svg class="wa-icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    <span>Enviar mensaje por WhatsApp</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Daniel Scheurer&reg; todos los derechos reservados</p>
+    </footer>
+
 </body>
 </html>

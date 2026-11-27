@@ -1,0 +1,985 @@
+/* =========================================
+   VARIABLES Y RESET
+========================================= */
+:root {
+    --bg-dark: #07070a;
+    --bg-card: #101016;
+    --text-main: #f4f4f6;
+    --text-muted: #9494a3;
+    --accent-1: #6366f1; /* Índigo eléctrico */
+    --accent-2: #ec4899; /* Magenta vibrante */
+    --accent-3: #06b6d4; /* Cian neón */
+    --whatsapp: #25D366;
+    --whatsapp-glow: rgba(37, 211, 102, 0.4);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+
+    --font-display: 'Syne', sans-serif;
+    --font-heading-alt: 'Montserrat', sans-serif;
+    --font-cta: 'Roboto', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+body {
+    position: relative;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   FONDO AMBIENTAL ANIMADO (ORBES DE LUZ)
+========================================= */
+.ambient-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.35;
+    animation: floatOrb 20s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    width: 45vw;
+    height: 45vw;
+    background: var(--accent-1);
+    top: -10%;
+    left: -10%;
+}
+
+.orb-2 {
+    width: 40vw;
+    height: 40vw;
+    background: var(--accent-2);
+    bottom: 10%;
+    right: -10%;
+    animation-delay: -7s;
+}
+
+.orb-3 {
+    width: 30vw;
+    height: 30vw;
+    background: var(--accent-3);
+    top: 40%;
+    left: 35%;
+    animation-delay: -14s;
+}
+
+@keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(8%, 12%) scale(1.1); }
+    100% { transform: translate(-8%, -6%) scale(0.95); }
+}
+
+/* =========================================
+   NAVEGACIÓN FLOTANTE (GLASSMORPHISM)
+========================================= */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 860px);
+    padding: 12px 24px;
+    background: rgba(16, 16, 22, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 28px;
+    z-index: 100;
+    animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1.15;
+}
+
+.brand-name {
+    font-family: var(--font-heading-alt);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+.brand-name span {
+    color: var(--accent-2);
+}
+
+.brand-subtitle {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 26px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--text-main);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* =========================================
+   MENÚ HAMBURGUESA (CSS PURO)
+========================================= */
+.menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 102;
+    flex-shrink: 0;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background-color: var(--text-main);
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================
+   SECCIÓN HERO & TIPOGRAFÍA CINÉTICA
+========================================= */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 8% 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease backwards;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--whatsapp);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--whatsapp);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 5.8vw, 4.75rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    margin-bottom: 24px;
+    max-width: 100%;
+    animation: fadeUp 0.9s 0.1s ease backwards;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientFlow 6s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero-subtitle {
+    max-width: 600px;
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    animation: fadeUp 1s 0.2s ease backwards;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    animation: fadeUp 1.1s 0.3s ease backwards;
+}
+
+.btn-primary, .btn-whatsapp {
+    padding: 15px 28px;
+    border-radius: 100px;
+    font-family: var(--font-cta);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.98rem;
+    letter-spacing: 0.02em;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.wa-icon-sm {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    fill: currentColor;
+    flex-shrink: 0;
+    display: block;
+}
+
+.btn-primary {
+    background: var(--text-main);
+    color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.2);
+}
+
+.btn-whatsapp {
+    background: rgba(37, 211, 102, 0.14);
+    color: var(--whatsapp);
+    border: 1px solid rgba(37, 211, 102, 0.4);
+}
+
+.btn-whatsapp:hover {
+    background: var(--whatsapp);
+    color: #051b0d;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px var(--whatsapp-glow);
+}
+
+/* =========================================
+   MARQUESINA INFINITA (CSS PURO)
+========================================= */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    padding: 24px 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.015);
+    white-space: nowrap;
+    display: flex;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marqueeScroll 25s linear infinite;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+.marquee-content span {
+    margin: 0 24px;
+    transition: color 0.3s;
+}
+
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+.marquee-content span:hover {
+    color: var(--text-main);
+}
+
+@keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* =========================================
+   SECCIÓN PROYECTOS (BENTO GRID & BORDES LÁSER)
+========================================= */
+.projects, .about, .contact {
+    padding: 110px 8%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    margin-bottom: 52px;
+}
+
+.section-tag {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    color: var(--accent-3);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.section-title-alt {
+    font-family: var(--font-heading-alt);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.card-large {
+    grid-column: span 2;
+}
+
+.card {
+    position: relative;
+    border-radius: 24px;
+    background: var(--bg-card);
+    padding: 2px;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card-border-glow {
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(from 0deg, transparent 70%, var(--accent-1), var(--accent-2), var(--accent-3));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    animation: rotateBorder 4s linear infinite;
+}
+
+.card:hover .card-border-glow {
+    opacity: 1;
+}
+
+@keyframes rotateBorder {
+    100% { transform: rotate(360deg); }
+}
+
+.card-content {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: 22px;
+    height: 100%;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1;
+}
+
+.card-visual {
+    height: 230px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    transition: transform 0.5s ease;
+}
+
+.card-large .card-visual {
+    height: 300px;
+}
+
+.card:hover .card-visual {
+    transform: scale(1.02);
+}
+
+.visual-1 {
+    background: radial-gradient(circle at 20% 30%, #4f46e5, #0f172a 70%),
+                linear-gradient(135deg, #ec4899 0%, transparent 60%);
+}
+
+.visual-2 {
+    background: radial-gradient(circle at 80% 20%, #06b6d4, #090d16 75%);
+}
+
+.visual-3 {
+    background: linear-gradient(45deg, #1e1b4b, #312e81, #be185d);
+}
+
+.year {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.tags {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.tags span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-2);
+    font-weight: 700;
+}
+
+.card-info h3 {
+    font-family: var(--font-heading-alt);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.card-info p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+}
+
+/* =========================================
+   SECCIÓN SOBRE MÍ (DISEÑO EDITORIAL)
+========================================= */
+.about-editorial {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.pillars-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.pillar-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 26px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.pillar-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 3px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
+    opacity: 0.55;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.pillar-item:hover {
+    transform: translateX(6px);
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.pillar-item:hover::before {
+    opacity: 1;
+}
+
+.pillar-num {
+    font-family: var(--font-heading-alt);
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--accent-3);
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+
+.pillar-body h3 {
+    font-family: var(--font-heading-alt);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.pillar-body p {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.manifesto-panel {
+    background: linear-gradient(160deg, rgba(99, 102, 241, 0.08), rgba(16, 16, 22, 0.9));
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 32px 28px;
+}
+
+.manifesto-quote {
+    font-family: var(--font-heading-alt);
+    font-weight: 700;
+    font-size: 1.18rem;
+    line-height: 1.45;
+    color: var(--text-main);
+    padding-bottom: 24px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.manifesto-rows {
+    display: flex;
+    flex-direction: column;
+}
+
+.manifesto-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.92rem;
+}
+
+.manifesto-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.row-label {
+    color: var(--text-muted);
+}
+
+.row-value {
+    color: var(--text-main);
+    font-weight: 500;
+    text-align: right;
+}
+
+/* =========================================
+   SECCIÓN CONTACTO (BOTÓN WHATSAPP CTA)
+========================================= */
+.contact-box {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--border-subtle);
+    border-radius: 32px;
+    padding: 72px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-box h2 {
+    font-family: var(--font-heading-alt);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+    margin-bottom: 16px;
+}
+
+.contact-box p {
+    max-width: 550px;
+    margin: 0 auto 36px;
+    color: var(--text-muted);
+    font-size: 1.08rem;
+}
+
+.btn-whatsapp-mega {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px 38px;
+    background: var(--whatsapp);
+    color: #04180b;
+    font-family: var(--font-cta);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border-radius: 100px;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    box-shadow: 0 0 35px var(--whatsapp-glow);
+}
+
+.wa-icon-lg {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    fill: currentColor;
+    flex-shrink: 0;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-whatsapp-mega span:not(.btn-glow) {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-whatsapp-mega:hover {
+    transform: scale(1.04) translateY(-3px);
+    box-shadow: 0 15px 50px rgba(37, 211, 102, 0.65);
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transform: skewX(-25deg);
+    animation: shineSweep 3.5s infinite;
+    z-index: 0;
+}
+
+@keyframes shineSweep {
+    0% { left: -100%; }
+    30% { left: 150%; }
+    100% { left: 150%; }
+}
+
+/* =========================================
+   FOOTER & ANIMACIONES DE ENTRADA
+========================================= */
+footer {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -24px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (TABLETS Y MÓVILES)
+========================================= */
+
+/* Tablets y pantallas medianas (hasta 900px) */
+@media (max-width: 900px) {
+    .hero {
+        padding: 135px 6% 64px;
+        min-height: auto;
+    }
+
+    .projects, .about, .contact {
+        padding: 80px 6%;
+    }
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-large {
+        grid-column: span 1;
+    }
+
+    .about-editorial {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+/* Celulares y pantallas pequeñas (hasta 768px) */
+@media (max-width: 768px) {
+    .navbar {
+        top: 14px;
+        left: 16px;
+        right: 16px;
+        width: auto;
+        max-width: none;
+        transform: none;
+        padding: 12px 16px;
+        border-radius: 22px;
+        animation: slideDownMobile 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideDownMobile {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .nav-top {
+        justify-content: flex-start;
+        gap: 14px;
+    }
+
+    .hamburger {
+        display: flex;
+        order: -1;
+        margin-right: 4px;
+    }
+
+    .brand-name {
+        font-size: 1rem;
+    }
+
+    .brand-subtitle {
+        font-size: 0.7rem;
+    }
+
+    .nav-menu {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 0 6px 6px;
+    }
+
+    .nav-links a {
+        font-size: 1rem;
+        color: var(--text-main);
+    }
+
+    .menu-toggle:checked ~ .nav-menu {
+        max-height: 220px;
+    }
+
+    .menu-toggle:checked ~ .hamburger span:nth-child(1) {
+        transform: translateY(8.75px) rotate(45deg);
+    }
+
+    .menu-toggle:checked ~ .hamburger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle:checked ~ .hamburger span:nth-child(3) {
+        transform: translateY(-8.75px) rotate(-45deg);
+    }
+
+    .hero {
+        padding: 112px 5% 56px;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.65rem, 7.2vw, 2.55rem);
+        line-height: 1.08;
+        letter-spacing: 0;
+    }
+
+    .hero-subtitle {
+        font-size: 0.96rem;
+        margin-bottom: 28px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .btn-primary, .btn-whatsapp {
+        width: 100%;
+        max-width: 320px;
+        padding: 12px 18px;
+        font-size: 0.88rem;
+    }
+
+    .wa-icon-sm {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+    }
+
+    .marquee-content {
+        font-size: 1.05rem;
+    }
+
+    .pillar-item {
+        flex-direction: column;
+        gap: 8px;
+        padding: 20px;
+    }
+
+    .pillar-item:hover {
+        transform: translateY(-3px);
+    }
+
+    .manifesto-panel {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .manifesto-quote {
+        font-size: 1.02rem;
+    }
+
+    .manifesto-row {
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 0;
+    }
+
+    .row-value {
+        text-align: left;
+    }
+
+    .card-visual, .card-large .card-visual {
+        height: 185px;
+    }
+
+    .contact-box {
+        padding: 44px 18px;
+        border-radius: 24px;
+    }
+
+    .btn-whatsapp-mega {
+        width: 100%;
+        max-width: 340px;
+        padding: 15px 20px;
+        font-size: 0.95rem;
+        gap: 10px;
+    }
+
+    .wa-icon-lg {
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+    }
+
+    .orb {
+        filter: blur(80px);
+        opacity: 0.25;
+    }
+}
